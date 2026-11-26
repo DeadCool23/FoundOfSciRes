@@ -21,3 +21,8 @@ def show_table(title, headers, rows):
 def show_note(text):
     """Показать обычный несворачиваемый Markdown-текст."""
     display(Markdown(text))
+
+
+def show_output(title, text):
+    """Совместимость с текстовым выводом второй задачи."""
+    display(Markdown("### " + title + "\n\n```text\n" + text + "\n```"))
