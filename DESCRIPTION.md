@@ -33,10 +33,6 @@ $N$ варьируем.
 
 
 ## Остальные задачи (более сложные варианты)
-2) $c\frac{\partial u}{\partial t} = \frac{\partial}{\partial x}(k(x, z)\frac{\partial u}{\partial x}) + \frac{\partial}{\partial z}(k(x, z)\frac{\partial u}{\partial z}) - f(x, z)$
-
-3) $c(u)\frac{\partial u}{\partial t} = \frac{\partial}{\partial x}(k(u)\frac{\partial u}{\partial x}) + \frac{\partial}{\partial z}(k(u)\frac{\partial u}{\partial z}) - f(u)$
-
-4) $\frac{\partial^2u}{\partial x^2} + \frac{\partial^2u}{\partial z^2} + \frac{\partial^2u}{\partial v^2} = f(x, z, v)$
+1) $\frac{\partial^2u}{\partial x^2} + \frac{\partial^2u}{\partial z^2} + \frac{\partial^2u}{\partial v^2} = f(x, z, v)$
 
 Идеально: Придумать, какими способами максимально ускорить процесс блуждания, чтобы время рассчета двумя разными способами было сопоставимо.
