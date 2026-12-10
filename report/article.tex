@@ -355,38 +355,27 @@ $N$ — число траекторий на внутренний узел, $t_1
 \label{fig:benchmark-errors}
 \end{figure}
 
-На рис.~\ref{fig:plate-diagnostics} приведены температурное сечение,
-сходимость метода установления, ускорение МК и зависимость ошибки
-поля от времени расчёта.
+На рис.~\ref{fig:plate-diagnostics} сопоставлены ошибка температурного поля
+и время расчёта. Точки МК соответствуют разным числам траекторий $N$,
+а метод установления представлен одним расчётом на той же сетке.
 
 \begin{figure}[htbp]
 \centering
-\newsavebox{\PlateProfile}
-\sbox{\PlateProfile}{\includegraphics{benchmark-profile.png}}
-\edef\PlateProfileCrop{\noexpand\includegraphics[
-  trim=0pt 0pt \the\dimexpr\wd\PlateProfile/500*257\relax\space 0pt,
-  clip,width=0.96\noexpand\linewidth]{benchmark-profile.png}}
-\PlateProfileCrop
-\par\medskip
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},
- width=0.43\textwidth,height=0.24\textheight,xmode=log,
- legend style={font=\footnotesize,at={(0.03,0.03)},anchor=south west}]
-\nextgroupplot[title={Ускорение на 20 процессах},xlabel={$N$ на узел},ylabel={$t_1/t_{20}$}]
-\addplot+[mark=*] table[x=N,y=speed]{generated/benchmark.dat};
-\addplot+[gray,dashed,mark=none] coordinates {(100,1) (100000,1)};
-\nextgroupplot[title={Точность и время},xlabel={Время, с},ylabel={RMSE поля, $^{\circ}$C},
- ymode=log,legend style={font=\footnotesize,at={(0.97,0.03)},anchor=south east}]
+\begin{loglogaxis}[
+ width=0.73\linewidth,height=6.9cm,
+ xlabel={Время, с},ylabel={RMSE поля, $^{\circ}$C},grid=major,
+ legend style={font=\small,at={(0.97,0.03)},anchor=south east},
+ legend cell align={left}]
 \addplot+[mark=*] table[x=seq,y=RMSE]{generated/benchmark.dat};
 \addlegendentry{МК: 1 процесс}
 \addplot+[mark=square*] table[x=par,y=RMSE]{generated/benchmark.dat};
 \addlegendentry{МК: 20 процессов}
 \addplot+[only marks,mark=triangle*] coordinates {(0.0037,2.13826e-8)};
 \addlegendentry{Установление}
-\end{groupplot}
+\end{loglogaxis}
 \end{tikzpicture}
-\caption{Стационарная температура пластины. Сверху — сечение при $z=0{,}5$
-и невязка установления. Снизу — ускорение МК и сравнение методов по ошибке и времени}
+\caption{Сравнение методов по ошибке и времени расчёта температуры пластины}
 \label{fig:plate-diagnostics}
 \end{figure}
 \FloatBarrier
@@ -469,7 +458,7 @@ $B$ & $(0{,}005;0{,}01)$ м & Контрольная точка: высота 1 
 \end{figure}
 \FloatBarrier
 
-\section{Результаты лунного расчёта}
+\section{Результаты расчета методом установления}
 В основной серии $K=10,20,40,80$. Значения в неузловых точках
 получаются билинейной интерполяцией после замера времени решения на сетке.
 Для каждого $K$ выполняются три расчёта; в табл.~\ref{tab:lunar-grid} приведены медианные времена,
@@ -575,36 +564,9 @@ $\varphi(B)$ — первая оценка, RMSE — среднеквадрат�
 RMSE \num{0.03684}~В за \num{1.0289}~с, а сеточные блуждания —
 \num{0.14022}~В за \num{5.0699}~с.
 
-\begin{figure}[!htbp]
-\centering
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.65cm},
-  width=0.28\textwidth,height=4.5cm,xmode=log,xlabel={$N$ на точку},
-  grid=major,tick label style={font=\footnotesize}]
-\nextgroupplot[title={а},ylabel={RMSE, В},ymode=log]
-\addplot+[blue,mark=*] table[x=N,y=RMSE]{generated/lunar-mesh.dat};
-\addplot+[teal,mark=square*] table[x=N,y=RMSE]{generated/lunar-circles.dat};
-\nextgroupplot[title={б},ylabel={Время, с},ymode=log]
-\addplot+[blue,mark=*] table[x=N,y=seq]{generated/lunar-mesh.dat};
-\addplot+[blue,dashed,mark=o] table[x=N,y=par]{generated/lunar-mesh.dat};
-\addplot+[teal,mark=square*] table[x=N,y=seq]{generated/lunar-circles.dat};
-\addplot+[teal,dashed,mark=square] table[x=N,y=par]{generated/lunar-circles.dat};
-\nextgroupplot[title={в},ylabel={Ускорение $t_1/t_{20}$}]
-\addplot+[blue,mark=*] table[x=N,y=speed]{generated/lunar-mesh.dat};
-\addplot+[teal,mark=square*] table[x=N,y=speed]{generated/lunar-circles.dat};
-\addplot+[gray,dashed,mark=none] coordinates {(1000,1) (1000000,1)};
-\end{groupplot}
-\end{tikzpicture}
-\caption{Локальный Монте-Карло: а — RMSE трёх независимых оценок $B$;
-б — медианное время на 1 процессе (сплошная линия) и на 20 процессах (пунктир);
-в — ускорение на 20 процессах. Круги обозначают сеточное блуждание,
-квадраты — блуждание по окружностям}
-\label{fig:lunar-speed}
-\end{figure}
-
 На рис.~\ref{fig:lunar-accuracy-time} для установления по вертикальной оси
 отложена абсолютная ошибка в $B$, а для МК — RMSE трёх оценок в той же точке.
-Точки установления соответствуют разным $K$, а точки на кривых МК — разным $N$.
+Метод установления показан для $K=40$, а точки на кривых МК соответствуют разным $N$.
 
 \begin{figure}[htbp]
 \centering
@@ -624,8 +586,8 @@ RMSE \num{0.03684}~В за \num{1.0289}~с, а сеточные блуждани
 \addlegendentry{Окружности, 20 процессов}
 \addplot+[orange!85!black,only marks,mark=triangle*,mark size=3pt,
   mark options={solid,fill=orange!85!black}]
-  table[x=time,y=error]{generated/lunar-grid.dat};
-\addlegendentry{Метод установления}
+  table[x=time,y=error]{generated/lunar-grid-k40.dat};
+\addlegendentry{Метод установления, $K=40$}
 \end{loglogaxis}
 \end{tikzpicture}
 \caption{Сравнение методов по ошибке и времени расчёта потенциала в точке $B$}
