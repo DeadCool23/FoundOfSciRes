@@ -21,7 +21,7 @@ generated/.stamp: prepare_assets.py $(SOURCES)
 	$(PYTHON) prepare_assets.py
 	touch $@
 
-$(PDF): article.tex metadata.tex generated/.stamp $(wildcard figures/*.pdf)
+$(PDF): article.tex metadata.tex references.tex generated/.stamp $(wildcard figures/*.pdf)
 	mkdir -p $(BUILD)
 	$(LATEX) -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=$(BUILD) article.tex
 	$(LATEX) -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=$(BUILD) article.tex

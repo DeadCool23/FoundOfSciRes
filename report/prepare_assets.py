@@ -4,6 +4,8 @@ import base64
 import hashlib
 import json
 import sys
+import shutil
+import subprocess
 from pathlib import Path
 
 
@@ -49,16 +51,19 @@ def escape(value):
 
 def number(value):
     if value is None or value == "—":
-        return "---"
+        return "—"
     return r"\num{" + str(value) + "}"
 
 
 def write_table(name, columns, headers, rows):
+    # Natural widths match the accepted sample; long energy labels wrap at 4.4 cm.
+    if name == "lunar_energy.tex":
+        columns = r"p{4.4cm}" + columns[1:]
     lines = [r"\begin{tabular}{" + columns + "}", r"\toprule"]
     lines.append(" & ".join(headers) + r" \\")
     lines.append(r"\midrule")
     for row in rows:
-        lines.append(" & ".join(row) + r" \\")
+        lines.append(" & ".join(row).replace("---", "—") + r" \\")
     lines.extend([r"\bottomrule", r"\end{tabular}"])
     (GENERATED / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -97,6 +102,9 @@ def main():
             rendered.append(number(value))
         rows.append(rendered)
     write_table("benchmark.tex", "lrrrrr", ["Метод", "$N$", "$t$, с", r"$E_\infty$", "RMSE", "Шаги"], rows)
+    write_table("benchmark_details.tex", "lrrr",
+                ["Метод", "$N$", r"$E_\infty$, $^{\circ}$C", "Число шагов МК"],
+                [[row[i] for i in [0, 1, 3, 5]] for row in rows])
 
     rows = []
     for row in parallel:
@@ -163,6 +171,9 @@ def main():
             summaries.append([method, particles, min(seq[1], par[1]), maximum, 1.96 * max(ses)])
     write_table("lunar_mc.tex", "lrrrrrrr",
                 ["Блуждание", "$N$", "Ответ, В", r"$SE_{\max}$, В", "RMSE, В", "$t_1$, с", "$t_{20}$, с", "$S_{20}$"], rows)
+    write_table("lunar_local_estimates.tex", "lrrr",
+                ["Блуждание", "$N$", "Первая оценка, В", r"$SE_{\max}$, В"],
+                [[row[i] for i in [0, 1, 2, 3]] for row in rows])
 
     rows = []
     for tolerance in [0.5, 1.0, 2.0, 5.0]:
@@ -236,8 +247,22 @@ def main():
         path = FIGURES / ("lunar-%02d.pdf" % i)
         if not path.exists() or path.stat().st_mtime < newest_source:
             extension = "png"
+    # Cropped source PDFs contain invisible pieces of earlier article pages.
+    # Cairo re-exports only the visible figure, preserving vector paths and text.
+    prefix = ""
+    if extension == "pdf" and shutil.which("pdftocairo"):
+        print_dir = FIGURES / "print"
+        print_dir.mkdir(exist_ok=True)
+        for i in range(1, 11):
+            name = "lunar-%02d.pdf" % i
+            subprocess.run(["pdftocairo", "-pdf", str(FIGURES / name),
+                            str(print_dir / name)], check=True)
+        prefix = "print/"
+    elif extension == "pdf":
+        extension = "png"
     (GENERATED / "figure_format.tex").write_text(
-        r"\newcommand{\LunarFigureExtension}{" + extension + "}\n", encoding="utf-8")
+        r"\newcommand{\LunarFigureExtension}{" + extension + "}\n"
+        + r"\newcommand{\LunarFigurePrefix}{" + prefix + "}\n", encoding="utf-8")
     # Из первой задачи берём только карту ошибок до прикладных разделов.
     for cell in first["cells"]:
         source = text(cell["source"])
