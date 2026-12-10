@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796918343.23696 "/Users/nisuev/Programs/FoundOfSciRes/report/article.tex" "article.pdf" "article" 1796918343.35446 2
-  "/Users/nisuev/Programs/FoundOfSciRes/report/article.tex" 1796918342.87325 35349 614a6c03feb4314ab554aa201495e467 ""
+["pdflatex"] 1796918684.87485 "/Users/nisuev/Programs/FoundOfSciRes/report/article.tex" "article.pdf" "article" 1796918684.98731 2
+  "/Users/nisuev/Programs/FoundOfSciRes/report/article.tex" 1796918684.1639 35405 53d9209ff2d771b09280cd34e8ea1671 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
   "/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty" 1734129479 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
@@ -16,8 +16,8 @@
   "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1766706518 3345744 fa3dbd6b7513d854b9a4a8a223f005ce ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "article.aux" 1796918343.23661 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "article.tex" 1796918342.87325 35349 614a6c03feb4314ab554aa201495e467 ""
+  "article.aux" 1796918684.87456 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "article.tex" 1796918684.1639 35405 53d9209ff2d771b09280cd34e8ea1671 ""
   (generated)
   "article.aux"
   "article.log"
