@@ -147,12 +147,6 @@ def main():
     for row in results["grid"]:
         grid_points.append(f"{row[0]} {row[2]} {row[3]}")
     (GENERATED / "lunar-grid.dat").write_text("\n".join(grid_points) + "\n", encoding="utf-8")
-    grid_k40 = [row for row in results["grid"] if row[0] == 40]
-    if len(grid_k40) != 1:
-        raise ValueError("Ожидался один результат метода установления для K=40")
-    row = grid_k40[0]
-    (GENERATED / "lunar-grid-k40.dat").write_text(
-        f"K error time\n{row[0]} {row[2]} {row[3]}\n", encoding="utf-8")
 
     point_rows = [
         ["Установление", number(row[0]), "--", number("%.5f" % row[1]), number("%.6g" % row[2]), "--", "--",
