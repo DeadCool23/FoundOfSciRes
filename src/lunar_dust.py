@@ -241,8 +241,7 @@ def sample_path(point, p, seed, epsilon=1e-8):
 def run_experiment():
     p = parameters()
     result = {"parameters": p, "reference_B": reference(p["B"][0], p["B"][1], p),
-              "grid": [], "local_mc": [], "repeated_B": [], "epsilon": [],
-              "width_sweep": [], "height_sweep": []}
+              "grid": [], "local_mc": []}
     for m in [10, 20, 40, 80]:
         times = []
         for repeat in range(3):
@@ -266,37 +265,12 @@ def run_experiment():
     result["coarse"] = {"intervals": m, "estimates": coarse, "points": points,
                         "time": elapsed, "grid": coarse_grid, "grid_time": grid_time}
     for method in ["mesh", "circles"]:
-        for particles in [1000, 10000]:
-            times = []
-            ptimes = []
+        for particles in [1000, 10000, 100000, 300000, 1000000]:
             for repeat in range(3):
                 estimates, elapsed = mc_points([p["B"]], p, particles, 19000 + 1000 * repeat,
                                                method=method)
                 parallel, pelapsed = mc_points([p["B"]], p, particles, 19000 + 1000 * repeat,
                                                workers=20, method=method)
                 assert estimates == parallel
-                times.append(elapsed)
-                ptimes.append(pelapsed)
                 result["local_mc"].append([method, particles, repeat, estimates[0], elapsed, pelapsed])
-    for repeat in range(20):
-        values, elapsed = mc_points([p["B"]], p, 1000, 90000 + repeat)
-        result["repeated_B"].append(values[0][0])
-    for epsilon in [1e-5, 1e-7, 1e-9]:
-        values, elapsed = mc_points([p["B"]], p, 10000, epsilon=epsilon)
-        result["epsilon"].append([epsilon, values[0], elapsed])
-    for width in [0.01, 0.02, 0.04]:
-        pp = dict(p)
-        pp["width"] = width
-        field, elapsed, iterations, history = solve_grid(40, pp)
-        values, mc_time = mc_points([pp["B"]], pp, 10000)
-        result["width_sweep"].append([width, reference(pp["B"][0], pp["B"][1], pp),
-                                       grid_value(field, pp["B"][0], pp["B"][1], pp), values[0]])
-    points = []
-    for height in [0.0025, 0.005, 0.01, 0.02, 0.04]:
-        points.append((0.0, height))
-    values, elapsed = mc_points(points, p, 10000, workers=20)
-    for i in range(len(points)):
-        result["height_sweep"].append([points[i][1], reference(points[i][0], points[i][1], p),
-                                       grid_value(result["field"], points[i][0], points[i][1], p), values[i]])
-    result["energy"] = dust_energy(result["reference_B"], p)
     return result
