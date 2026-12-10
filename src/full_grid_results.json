@@ -1,0 +1,110 @@
+{
+  "k": 10,
+  "workers": 20,
+  "python": "3.14.3",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "plate": [
+    {
+      "method": "settling",
+      "sequential": 0.0031281669944291934,
+      "max_error": 3.8488654041657355e-08,
+      "rmse": 2.1382584322634347e-08
+    },
+    {
+      "method": "mesh",
+      "particles": 100,
+      "sequential": 0.028116415996919386,
+      "parallel": 0.2460932079993654,
+      "steps": 134959,
+      "max_error": 0.9960000000000022,
+      "rmse": 0.39293111889685045
+    },
+    {
+      "method": "circles",
+      "particles": 100,
+      "sequential": 0.04053479200229049,
+      "parallel": 0.17872679099673405,
+      "steps": 207280,
+      "max_error": 0.9919762062664397,
+      "rmse": 0.3317877795252582
+    },
+    {
+      "method": "mesh",
+      "particles": 1000,
+      "sequential": 0.31909541599452496,
+      "parallel": 0.283483791994513,
+      "steps": 1361584,
+      "max_error": 0.26480000000002235,
+      "rmse": 0.11030183504736245
+    },
+    {
+      "method": "circles",
+      "particles": 1000,
+      "sequential": 0.3871845419926103,
+      "parallel": 0.24695566600712482,
+      "steps": 2064623,
+      "max_error": 0.3165507903896305,
+      "rmse": 0.09658819559541935
+    },
+    {
+      "method": "mesh",
+      "particles": 10000,
+      "sequential": 2.827236291996087,
+      "parallel": 0.6298357080086134,
+      "steps": 13604189,
+      "max_error": 0.09264000000005623,
+      "rmse": 0.03475524609127484
+    },
+    {
+      "method": "circles",
+      "particles": 10000,
+      "sequential": 3.7705818340036785,
+      "parallel": 0.8741803749871906,
+      "steps": 20692507,
+      "max_error": 0.09409884806894908,
+      "rmse": 0.03446648287202844
+    },
+    {
+      "method": "mesh",
+      "particles": 100000,
+      "sequential": 28.786937583005056,
+      "parallel": 4.93536750000203,
+      "steps": 136117856,
+      "max_error": 0.02919200000014044,
+      "rmse": 0.011466830868791453
+    },
+    {
+      "method": "circles",
+      "particles": 100000,
+      "sequential": 38.251672165992204,
+      "parallel": 6.966908083006274,
+      "steps": 206786258,
+      "max_error": 0.027993204110241976,
+      "rmse": 0.01085159384525814
+    }
+  ],
+  "lunar": [
+    {
+      "method": "settling",
+      "sequential": 0.005187084010685794,
+      "max_error": 0.7535963501963003,
+      "rmse": 0.17012722033556452
+    },
+    {
+      "method": "mesh",
+      "particles": 1000,
+      "sequential": 0.24626800000260118,
+      "parallel": 0.18782116599322762,
+      "max_error": 3.0140883601394366,
+      "rmse": 0.755760576701867
+    },
+    {
+      "method": "circles",
+      "particles": 1000,
+      "sequential": 0.38002962499740534,
+      "parallel": 0.2345087920111837,
+      "max_error": 3.5840409218630747,
+      "rmse": 0.924661646209497
+    }
+  ]
+}

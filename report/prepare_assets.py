@@ -77,15 +77,32 @@ def export_pngs(notebook, prefix):
     return paths
 
 
+def write_full_grid(results):
+    names = {"settling": "Установление", "mesh": "Сеточный МК", "circles": "МК по окружностям"}
+    rows = []
+    for result in results["plate"]:
+        rows.append([
+            names[result["method"]], number(result.get("particles")),
+            number("%.6g" % result["max_error"]), number("%.6g" % result["rmse"]),
+            number("%.4f" % result["sequential"]),
+            number("%.4f" % result["parallel"]) if "parallel" in result else "--",
+        ])
+    write_table("full_grid_plate.tex", "lrrrrr",
+                ["Метод", "$N$", r"$E_\infty$, $^{\circ}$C", r"RMSE, $^{\circ}$C",
+                 "$t_1$, с", "$t_{20}$, с"], rows)
+
+
 def main():
     GENERATED.mkdir(exist_ok=True)
     FIGURES.mkdir(exist_ok=True)
     first_path = ROOT / "src/task1.ipynb"
     lunar_path = ROOT / "src/lunar_dust.ipynb"
     results_path = ROOT / "src/lunar_dust_results.json"
+    full_grid_path = ROOT / "src/full_grid_results.json"
     first = json.loads(first_path.read_text(encoding="utf-8"))
     lunar = json.loads(lunar_path.read_text(encoding="utf-8"))
     results = json.loads(results_path.read_text(encoding="utf-8"))
+    write_full_grid(json.loads(full_grid_path.read_text(encoding="utf-8")))
 
     headers, benchmark = find_table(first, "Сравнение методов и время расчёта", True)
     headers, parallel = find_table(first, "Последовательный и параллельный Монте-Карло", True)
@@ -143,18 +160,12 @@ def main():
     write_table("lunar_grid.tex", "rrrrrr",
                 ["$K$", r"$\varphi_h(B)$, В", "Ошибка, В", "$t$, с", "Итерации", "$R$"], rows)
 
-    grid_points = ["K error time"]
-    for row in results["grid"]:
-        grid_points.append(f"{row[0]} {row[2]} {row[3]}")
-    (GENERATED / "lunar-grid.dat").write_text("\n".join(grid_points) + "\n", encoding="utf-8")
-
     point_rows = [
         ["Установление", number(row[0]), "--", number("%.5f" % row[1]), number("%.6g" % row[2]), "--", "--",
          number("%.4f" % row[3]), "--"]
         for row in results["grid"]
     ]
     for method in ["mesh", "circles"]:
-        mc_points = ["N RMSE seq par speed"]
         for particles in sorted({trial[1] for trial in results["local_mc"] if trial[0] == method}):
             trials = []
             for trial in results["local_mc"]:
@@ -175,13 +186,11 @@ def main():
             seq.sort()
             par.sort()
             rmse = (squared / len(trials)) ** 0.5
-            name = "Сетка" if method == "mesh" else "Окружности"
-            point_rows.append(["МК " + name.lower(), "40" if method == "mesh" else "--",
+            name = "Сеточный МК" if method == "mesh" else "МК по окружностям"
+            point_rows.append([name, "40" if method == "mesh" else "--",
                                number(particles), number("%.5f" % trials[0][3][0]), number("%.5f" % maximum),
                                number("%.5f" % rmse), number("%.5f" % max(ses)),
                                number("%.4f" % seq[1]), number("%.4f" % par[1])])
-            mc_points.append(f"{particles} {rmse} {seq[1]} {par[1]} {seq[1] / par[1]}")
-        (GENERATED / f"lunar-{method}.dat").write_text("\n".join(mc_points) + "\n", encoding="utf-8")
     write_table("lunar_point_comparison.tex", "lrrrrrrrr",
                 ["Метод", "$K$", "$N$", r"$\varphi(B)$, В", r"$E_{\max}$, В", "RMSE, В",
                  r"$SE_{\max}$, В", "$t_1$, с", "$t_{20}$, с"], point_rows)
@@ -230,7 +239,7 @@ def main():
                   "benchmark_kernel_metadata": first.get("metadata", {}).get("language_info", {}),
                   "note": "Замеры не перезапускались; CPU измерительных машин не установлен.",
                   "sha256": {}}
-    for path in [first_path, lunar_path, results_path]:
+    for path in [first_path, lunar_path, results_path, full_grid_path]:
         provenance["sha256"][str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
     (GENERATED / "provenance.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Подготовлены таблицы, числовые данные и 8 рисунков из сохранённых результатов.")

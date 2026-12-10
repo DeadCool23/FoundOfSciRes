@@ -4,23 +4,23 @@ import multiprocessing
 import random
 import time
 
-from monte_carlo import estimate_point
+from monte_carlo import estimate_point, walk
 from numerical_common import create_field
 
 
 def calculate_point(task):
-    n, k, intervals, particles, seed, source_function, boundary_function = task
+    n, k, intervals, particles, seed, source_function, boundary_function, walk_function = task
     point_seed = seed + n * (intervals + 1) + k
     generator = random.Random(point_seed)
     value, error, steps = estimate_point(
         n, k, intervals, particles, generator,
-        source_function, boundary_function
+        source_function, boundary_function, walk_function
     )
     return n, k, value, error, steps
 
 
 def solve_monte_carlo_parallel(intervals, particles, seed, source_function,
-                               boundary_function, workers):
+                               boundary_function, workers, walk_function=walk):
     """Полное поле; время включает создание и завершение пула процессов.
 
     source_function и boundary_function должны быть функциями из .py-модуля.
@@ -41,7 +41,7 @@ def solve_monte_carlo_parallel(intervals, particles, seed, source_function,
     for n in range(1, intervals):
         for k in range(1, intervals):
             tasks.append((n, k, intervals, particles, seed,
-                          source_function, boundary_function))
+                          source_function, boundary_function, walk_function))
 
     context = multiprocessing.get_context("spawn")
     with context.Pool(processes=workers) as pool:

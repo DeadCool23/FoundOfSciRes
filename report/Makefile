@@ -3,7 +3,7 @@ LATEX ?= xelatex
 PLOT_PYTHON ?= $(PYTHON)
 BUILD := build
 PDF := article.pdf
-SOURCES := ../src/task1.ipynb ../src/lunar_dust.ipynb ../src/lunar_dust_results.json
+SOURCES := ../src/task1.ipynb ../src/lunar_dust.ipynb ../src/lunar_dust_results.json ../src/full_grid_results.json
 
 .PHONY: all pdf assets figures clean
 all: pdf
